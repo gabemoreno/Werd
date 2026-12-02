@@ -14,8 +14,24 @@ class WerdTest : public ::testing::Test
 		virtual void TearDown(){} //clean up after each test, (before destructor)
 };
 
-// Example "smoke test" (can be deleted)
-TEST(WerdTest, smoke_test) {
-  Werd game("Secret");
-  ASSERT_EQ( true, game.guess("Secret") );
+// Distance Tests
+
+TEST(WerdTest, Distance_SingleMismatch_ReturnsOne)
+{
+	Werd game("abc");
+	ASSERT_EQ(1, game.distance("abd"));
 }
+
+TEST(WerdTest, Distance_MultipleMismatch_ReturnsMismatchCount)
+{
+	Werd game("abc");
+	ASSERT_EQ(2, game.distance("aaa"));
+}
+
+TEST(WerdTest, Distance_ZeroMisMatch_ReturnsZero)
+{
+	Werd game("abc");
+	ASSERT_EQ(0, game.distance("abc"));
+}
+
+//max dist is length of word
