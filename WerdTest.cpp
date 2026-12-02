@@ -14,7 +14,7 @@ class WerdTest : public ::testing::Test
 		virtual void TearDown(){} //clean up after each test, (before destructor)
 };
 
-// Distance Tests
+// Mismatch Tests
 
 TEST(WerdTest, Distance_SingleMismatch_ReturnsOne)
 {
@@ -54,4 +54,22 @@ TEST(WerdTest, Distance_GuessLongerThanSecret_ReturnsSecretLength)
 {
 	Werd game("abc");
 	ASSERT_EQ(3, game.distance("abcd"));
+}
+
+TEST(WerdTest, Distance_EmptySecretAndNonEmptyGuess_ReturnsZero)
+{
+	Werd game("");
+	ASSERT_EQ(0, game.distance("abc"));
+}
+
+TEST(WerdTest, Distance_NonEmptySecretAndEmptyGuess_ReturnsSecretLength)
+{
+	Werd game("abc");
+	ASSERT_EQ(3, game.distance(""));
+}
+
+TEST(WerdTest, Distance_EmptySecretAndEmptyGuess_ReturnsZero)
+{
+	Werd game("");
+	ASSERT_EQ(0, game.distance(""));
 }
