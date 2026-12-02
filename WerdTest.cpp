@@ -28,10 +28,30 @@ TEST(WerdTest, Distance_MultipleMismatch_ReturnsMismatchCount)
 	ASSERT_EQ(2, game.distance("aaa"));
 }
 
-TEST(WerdTest, Distance_ZeroMisMatch_ReturnsZero)
+TEST(WerdTest, Distance_ZeroMismatch_ReturnsZero)
 {
 	Werd game("abc");
 	ASSERT_EQ(0, game.distance("abc"));
 }
 
-//max dist is length of word
+// Case Sensitivity
+
+TEST(WerdTest, Distance_WrongCaseIsMismatch)
+{
+	Werd game("abc");
+	ASSERT_EQ(3, game.distance("ABC"));
+}
+
+// Different lengths should return maximum distance (secret length)
+
+TEST(WerdTest, Distance_GuessShorterThanSecret_ReturnsSecretLength)
+{
+	Werd game("abc");
+	ASSERT_EQ(3, game.distance("ab"));
+}
+
+TEST(WerdTest, Distance_GuessLongerThanSecret_ReturnsSecretLength)
+{
+	Werd game("abc");
+	ASSERT_EQ(3, game.distance("abcd"));
+}
