@@ -73,3 +73,61 @@ TEST(WerdTest, Distance_EmptySecretAndEmptyGuess_ReturnsZero)
 	Werd game("");
 	ASSERT_EQ(0, game.distance(""));
 }
+
+// Guess Tests
+
+TEST(WerdTest, Guess_ZeroMismatch_ReturnsTrue)
+{
+	Werd game("abc");
+	ASSERT_TRUE(game.guess("abc"));
+}
+
+TEST(WerdTest, Guess_SingleMismatch_ReturnsFalse)
+{
+	Werd game("abc");
+	ASSERT_FALSE(game.guess("abd"));
+}
+
+TEST(WerdTest, Guess_MultipleMismatch_ReturnsFalse)
+{
+	Werd game("abc");
+	ASSERT_FALSE(game.guess("xyz"));
+}
+
+TEST(WerdTest, Guesses_GuessedOnce_ReturnsOne)
+{
+	Werd game("abc");
+	game.guess("def");
+	ASSERT_EQ(1, game.guesses());
+}
+
+TEST(WerdTest, Guesses_GuessedMultiple_ReturnsGuessCount)
+{
+	Werd game("abc");
+	game.guess("def");
+	game.guess("ghi");
+	game.guess("jkl");
+	ASSERT_EQ(3, game.guesses());
+}
+
+TEST(WerdTest, Guesses_NoGuesses_ReturnsZero)
+{
+	Werd game("abc");
+	ASSERT_EQ(0, game.guesses());
+}
+
+TEST(WerdTest, Guess_CorrectGuessAndGuessLimitReached_ReturnsFalse)
+{
+	Werd game("abc");
+	game.guess("def");
+	game.guess("ghi");
+	game.guess("jkl");
+	ASSERT_FALSE(game.guess("abc"));
+}
+
+TEST(WerdTest, Guess_CorrectGuessAndGuessLimitNotReached_ReturnsTrue)
+{
+	Werd game("abc");
+	game.guess("def");
+	ASSERT_TRUE(game.guess("abc"));
+}
